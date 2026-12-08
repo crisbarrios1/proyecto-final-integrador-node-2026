@@ -30,10 +30,9 @@ app.use((req, res, next) =>{
     })
 })
 
-// const PORT = 3000
+const PORT = 3000
 
-// app.listen(PORT, () =>{
-//     console.log(`Servidor en http://localhost:${PORT}`)
-// })
+app.listen(PORT, () =>{
+    console.log(`Servidor en http://localhost:${PORT}`)
+})
 
-const PORT = process.env.PORT || 3000;
