@@ -1,20 +1,24 @@
-import { generateToken } from '../utils/token-generator.js';
-const default_user = {
-    id: 1,
-    email: "admin@gmail.com",
-    password: "123456"
-}
+import { loginService } from '../services/auth.services.js';
 
 export async function login(req, res) {
-    const { email, password } = req.body;
-    // Aquí deberías verificar las credenciales del usuario
-    // Ejemplo de usuario autenticado
-    const user = { id: 1, email };
-    if (email === default_user.email
-    && password === default_user.password) {
-        const token = generateToken(user);
-        res.json({ token });
-    } else {
-        res.sendStatus(401);
+    try {
+        const { email, password } = req.body;
+        
+        // Validación básica del body (Error 400)
+        if (!email || !password) {
+            return res.status(400).json({ message: "Email y contraseña son requeridos" });
+        }
+
+        const token = loginService(email, password);
+
+        if (token) {
+            res.status(200).json({ token });
+        } else {
+            // Error 401 si las credenciales no coinciden
+            res.status(401).json({ message: "Credenciales inválidas" });
+        }
+    } catch (error) {
+        console.log("ERROR EN LOGIN", error);
+        res.status(500).json({ message: "Error interno" });
     }
 }
